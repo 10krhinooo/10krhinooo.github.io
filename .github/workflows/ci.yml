@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build
+
+  # The bundled content must match the backend seed it is generated from. Checked against the
+  # backend's main branch, so merge a seed change there before the frontend that ships it.
+  fallback-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: 10krhinooo/portfolio-BE
+          ref: main
+          path: .backend
+          sparse-checkout: src/main/resources/seed
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - run: npm run check:fallback
+        env:
+          SEED_PATH: .backend/src/main/resources/seed/portfolio.json
+
+  cv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: resume.tex
+          working_directory: cv
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resume
+          path: cv/resume.pdf

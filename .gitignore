@@ -6,3 +6,13 @@ dist/
 .DS_Store
 .vite/
 *.tsbuildinfo
+
+# Compiled from cv/resume.tex during deploy
+public/resume.pdf
+cv/*.pdf
+cv/*.aux
+cv/*.log
+cv/*.out
+cv/*.fls
+cv/*.fdb_latexmk
+.backend

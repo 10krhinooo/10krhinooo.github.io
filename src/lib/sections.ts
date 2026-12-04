@@ -19,4 +19,10 @@ export const SPANS: Span[] = [
   { id: 'contact', span: 'contact.open', nav: 'Contact' },
 ];
 
-export const SPAN_IDS = SPANS.map((span) => span.id);
+/**
+ * The spans actually on the page. Activity removes itself without live GitHub data, and a nav
+ * link or rail entry pointing at a section that is not there is a dead end.
+ */
+export function visibleSpans(hasActivity: boolean): Span[] {
+  return hasActivity ? SPANS : SPANS.filter((span) => span.id !== 'activity');
+}

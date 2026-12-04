@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper,sans]{moderncv}
+\moderncvstyle{banking}
+\moderncvcolor{blue}
+\usepackage[utf8]{inputenc}
+\usepackage[scale=0.85]{geometry}
+\name{Victor}{Kimanga}
+\title{Backend Software Developer}
+\email{vkimanga@gmail.com}
+\phone[mobile]{+254 717 999 529}
+\homepage{10krhinooo.github.io}
+\social[linkedin]{victor-kimanga}
+\social[github]{10krhinooo}
+\extrainfo{Nairobi, Kenya}
+\begin{document}
+\makecvtitle
+% SUMMARY
+\section{Summary}
+Backend developer and Computer Science graduate building systems for health and payments with Java, Quarkus, Spring Boot and Go.
+Currently working on a claims platform supporting Universal Health Coverage, with practical experience in identity and access management (Keycloak, OIDC, Microsoft Entra ID), payment integration (M-Pesa, Flutterwave), PostgreSQL, CI/CD and monitoring with Grafana.
+Comfortable across the full delivery cycle, from building services to testing and debugging them in production.
+% SKILLS
+\section{Technical Skills}
+\cvitem{Programming Languages}{Java, Go, Python, Kotlin, TypeScript, SQL, Swift}
+\cvitem{Frameworks \& Technologies}{Quarkus, Spring Boot, Hibernate, JPA, FastAPI, Express, Next.js, React, REST APIs, Microservices}
+\cvitem{Databases}{PostgreSQL, MySQL, MongoDB}
+\cvitem{Tools \& Platforms}{Git, Linux, Docker, Kubernetes, CI/CD Pipelines, Grafana, Keycloak, Microsoft Entra ID, Jira}
+\cvitem{Integrations}{M-Pesa, Flutterwave, Claude API, Twilio}
+\cvitem{Testing}{Playwright, Selenium, Postman}
+\cvitem{Areas of Expertise}{Backend Development, API Design, Identity \& Access Management, Payment Integration, System Optimization, QA \& Testing}
+% WORK EXPERIENCE
+\section{Work Experience}
+\cventry
+{Developer}
+{Apeiro Digital}
+{Nairobi, Kenya}
+{May 2026 -- Present}
+{}
+{
+\begin{itemize}
+    \item Working on Payor, a claims platform supporting Universal Health Coverage (UHC), delivering development and testing work across 80+ tickets since joining.
+    \item Debugging production claims issues using Grafana logs and PostgreSQL, tracing tariff, benefit rule and service window errors and writing safe data correction scripts.
+    \item Authored a root cause analysis for a production defect that overstated point of care balances, and documentation on blue green deployment and high availability for the public portal.
+    \item Built the backend for the company intranet serving 70+ staff with Quarkus, Keycloak and Microsoft Entra ID single sign on, deployed on high availability Kubernetes with 99.6\% uptime.
+    \item Previously QA Engineer: validated requirements across preauthorization, claims, adjudication, payments and access control modules using a Requirements Traceability Matrix, and tracked defects through to resolution across QA, preprod and UAT.
+\end{itemize}
+}
+\cventry
+{Backend Developer (Internship)}
+{Savannah Informatics}
+{Nairobi, Kenya}
+{March 2026 -- May 2026}
+{}
+{
+\begin{itemize}
+    \item Improved CI/CD pipeline efficiency by 50\%, cutting build and deployment times.
+    \item Developed an authentication and authorization module in Go, building Keycloak OIDC and JWT middleware to secure service access.
+    \item Wrote an RFC proposing the port of the company's identity service from Django to Go, and evaluated OpenFGA for fine grained authorization.
+\end{itemize}
+}
+\cventry
+{Junior Backend Developer (Internship)}
+{Public Health Information, Surveillance Solutions, and Systems (PHIS3)}
+{Abuja, Nigeria}
+{January 2025 -- March 2025}
+{}
+{
+\begin{itemize}
+    \item Assisted in the development of a CAPI system for nationwide surveys, reducing processing time by 35\%.
+    \item Built and optimized Spring Boot microservices integrating MySQL, MongoDB, and AWS.
+    \item Collaborated on database design and API development for large-scale health data systems.
+\end{itemize}
+}
+% PROJECTS
+\section{Projects}
+\cventry
+{Dondoo Homes: Property Management Platform}
+{Personal Project}
+{}
+{March 2026 -- Present}
+{}
+{
+\begin{itemize}
+    \item Building a full-stack property management platform using Quarkus 3, React 19, and PostgreSQL.
+    \item Integrated Keycloak for identity and access management.
+    \item Set up Grafana for monitoring and observability of the platform.
+    \item Implemented payment integration with M-Pesa and Flutterwave for booking and rent payments.
+    \item Live at: \href{https://dondoohomes.com}{dondoohomes.com}
+\end{itemize}
+}
+\cventry
+{Nyayo Sentinel: National Early Warning Dashboard}
+{Personal Project}
+{}
+{January 2026 -- March 2026}
+{}
+{
+\begin{itemize}
+    \item Built a national early warning dashboard with real-time sentiment monitoring using a RoBERTa NLP pipeline.
+    \item Developed the backend with Next.js and Express, integrating Socket.io for live updates and county heatmaps.
+    \item Implemented MFA with email OTP and Claude-powered AI summaries for incident reporting.
+\end{itemize}
+}
+\cventry
+{AfyaCheck: STI Risk Assessment System}
+{Academic Project}
+{}
+{April 2025 -- December 2025}
+{}
+{
+\begin{itemize}
+    \item Developed a digital health platform for STI risk evaluation using dynamic questionnaires.
+    \item Built backend services for ML-based risk scoring and PDF report generation.
+    \item Integrated PostgreSQL for secure storage of medical and screening data.
+    \item Built a native iOS application using Swift, extending platform accessibility on mobile devices.
+    \item Code: \href{https://github.com/10krhinooo/AfyaCheck}{github.com/10krhinooo/AfyaCheck}
+\end{itemize}
+}
+% EDUCATION
+\section{Education}
+\cventry{2022--2026}
+{BSc. Informatics and Computer Science}
+{Strathmore University}
+{Nairobi, Kenya}
+{}
+{
+\begin{itemize}
+    \item Graduated August 2026.
+    \item Relevant coursework: Software Engineering, Database Systems, Algorithms, Data Structures.
+\end{itemize}
+}
+% CERTIFICATIONS
+\section{Certifications}
+\cvitem{March 2025}{Google AI Essentials, Google}
+\cvitem{February 2024}{Foundations of Cybersecurity, Google}
+\cvitem{2025}{Swift App Development Certification, Apple Developer Academy}
+% LANGUAGES
+\section{Languages}
+\cvitem{English}{Native/Bilingual Proficiency}
+\cvitem{Swahili}{Native/Bilingual Proficiency}
+\cvitem{French}{Limited Working Proficiency}
+\end{document}

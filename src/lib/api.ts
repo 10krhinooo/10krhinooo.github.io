@@ -58,19 +58,38 @@ export interface ContactPayload {
 }
 
 export type ContactResult =
-  | { ok: true }
-  | { ok: false; message: string; fields?: Record<string, string> };
+  { ok: true } | { ok: false; message: string; fields?: Record<string, string> };
 
-export async function submitContact(payload: ContactPayload): Promise<ContactResult> {
+/**
+ * A contact submission has to survive a cold start, so it waits far longer than a content read.
+ * Past this the visitor is better served by the email fallback than by a spinner.
+ */
+const CONTACT_TIMEOUT_MS = 18000;
+
+/** How long a send may take before the UI explains that the server is waking up. */
+export const SLOW_SEND_MS = 3000;
+
+export async function submitContact(
+  payload: ContactPayload,
+  options: { onSlow?: () => void } = {}
+): Promise<ContactResult> {
   if (!apiConfigured) {
-    return { ok: false, message: 'The message service is not configured. Please use email instead.' };
+    return {
+      ok: false,
+      message: 'The message service is not configured. Please use email instead.',
+    };
   }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), CONTACT_TIMEOUT_MS);
+  const slow = options.onSlow ? setTimeout(options.onSlow, SLOW_SEND_MS) : undefined;
 
   try {
     const response = await fetch(`${API_BASE}/api/contact`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
+      signal: controller.signal,
     });
 
     if (response.ok) {
@@ -84,11 +103,25 @@ export async function submitContact(payload: ContactPayload): Promise<ContactRes
       fields: body?.fields,
     };
   } catch {
-    return { ok: false, message: 'Could not reach the server. Please email me directly.' };
+    return {
+      ok: false,
+      message: controller.signal.aborted
+        ? 'The server took too long to answer. Please email me directly.'
+        : 'Could not reach the server. Please email me directly.',
+    };
+  } finally {
+    clearTimeout(timeout);
+    clearTimeout(slow);
   }
 }
 
-/** Fire and forget. Analytics must never delay or break a user interaction. */
+/**
+ * Fire and forget. Analytics must never delay or break a user interaction.
+ *
+ * Sent as a text/plain beacon: that is a CORS simple request, so there is no preflight, and the
+ * browser delivers it even when the visitor is navigating away. The backend parses the body as
+ * JSON regardless of the content type.
+ */
 export function trackEvent(type: string, target?: string): void {
   if (!apiConfigured) return;
 
@@ -98,10 +131,17 @@ export function trackEvent(type: string, target?: string): void {
     referrer: document.referrer || null,
     target: target ?? null,
   });
+  const url = `${API_BASE}/api/analytics/event`;
 
-  void fetch(`${API_BASE}/api/analytics/event`, {
+  try {
+    if (navigator.sendBeacon?.(url, new Blob([body], { type: 'text/plain' }))) return;
+  } catch {
+    /* fall through to fetch */
+  }
+
+  void fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'text/plain' },
     body,
     keepalive: true,
   }).catch(() => undefined);

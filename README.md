@@ -10,13 +10,13 @@ Live at <https://10krhinooo.github.io>
 
 ## Stack
 
-| Layer | Choice |
-|---|---|
-| Framework | React 19 + TypeScript |
-| Build | Vite 7 |
-| Styling | Tailwind CSS 4 (CSS-first `@theme` config) |
+| Layer     | Choice                                                         |
+| --------- | -------------------------------------------------------------- |
+| Framework | React 19 + TypeScript                                          |
+| Build     | Vite 7                                                         |
+| Styling   | Tailwind CSS 4 (CSS-first `@theme` config)                     |
 | Animation | Motion for scroll-linked transforms, CSS keyframes for reveals |
-| Hosting | GitHub Pages via GitHub Actions |
+| Hosting   | GitHub Pages via GitHub Actions                                |
 
 ## Getting started
 
@@ -32,7 +32,14 @@ Other scripts:
 npm run build        # typecheck then production build into dist/
 npm run preview      # serve the production build
 npm run typecheck    # tsc --noEmit
+npm run lint         # ESLint
+npm run format       # Prettier
+npm test             # Vitest
+npm run gen:fallback # regenerate the bundled content from ../portfolio-BE's seed JSON
 ```
+
+The CV lives in `cv/resume.tex` and is compiled to `/resume.pdf` on every deploy. To update it,
+paste the new LaTeX from Overleaf into that file.
 
 ## Configuration
 
@@ -72,7 +79,7 @@ src/
   components/
     layout/    Nav, Footer, ScrollProgress, TraceRail
     sections/  Hero, Skills, Work, Activity, Journey, Contact
-    ui/        Reveal, SectionHeader, Tag, Marquee
+    ui/        Reveal, SectionHeader, Tag, CvButton
   hooks/       useTheme, useContent, useScrollSpy, useMediaQuery, useReducedMotion
   lib/         api.ts, sections.ts, cn.ts
   data/        fallback.ts

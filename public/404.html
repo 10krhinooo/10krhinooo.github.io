@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 | Victor Kimanga</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      /* Standalone on purpose: GitHub Pages serves this for any missing path, outside the app
+         bundle, so it carries its own copy of the palette. */
+      :root {
+        --ink: #0b0d12;
+        --paper: #e4e6e1;
+        --surface: #fbfbf9;
+        --muted: #5f656e;
+        --line: #0b0d12;
+        --signal: #2b4bf2;
+        --on-signal: #ffffff;
+        --alert: #b03a0a;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #e8eaec;
+          --paper: #0b0d12;
+          --surface: #14171f;
+          --muted: #939aa5;
+          --line: #3a4150;
+          --signal: #5b78ff;
+          --on-signal: #0b0d12;
+          --alert: #ff7438;
+          color-scheme: dark;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 1.25rem;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      main {
+        width: 100%;
+        max-width: 34rem;
+        border: 2px solid var(--line);
+        background: var(--surface);
+        box-shadow: 6px 6px 0 var(--line);
+        padding: 2rem;
+      }
+      .mono {
+        font-family: ui-monospace, 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .status {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        color: var(--muted);
+      }
+      .status i {
+        width: 0.5rem;
+        height: 0.5rem;
+        background: var(--alert);
+      }
+      .status b {
+        color: var(--alert);
+        font-weight: 500;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 12vw, 4.5rem);
+        line-height: 0.92;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        margin: 1.25rem 0 1rem;
+      }
+      p {
+        color: var(--muted);
+        line-height: 1.6;
+        margin: 0 0 1.75rem;
+      }
+      a {
+        display: inline-block;
+        border: 2px solid var(--line);
+        background: var(--signal);
+        color: var(--on-signal);
+        box-shadow: 3px 3px 0 var(--line);
+        padding: 0.9rem 1.4rem;
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--signal);
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="status mono"><i aria-hidden="true"></i>GET <span id="path">this page</span> <b>404</b></div>
+      <h1>Nothing here<span style="color: var(--signal)">.</span></h1>
+      <p>That path does not exist. The whole portfolio lives on a single page.</p>
+      <a class="mono" href="/">Back to the portfolio</a>
+    </main>
+    <script>
+      document.getElementById('path').textContent = location.pathname;
+    </script>
+  </body>
+</html>

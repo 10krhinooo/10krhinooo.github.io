@@ -17,6 +17,11 @@ export function useTheme() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    // An explicit choice overrides the scheme-matched theme-color tags in index.html.
+    const color = theme === 'dark' ? '#0B0D12' : '#E4E6E1';
+    document
+      .querySelectorAll('meta[name="theme-color"]')
+      .forEach((meta) => meta.setAttribute('content', color));
     try {
       localStorage.setItem('theme', theme);
     } catch {
