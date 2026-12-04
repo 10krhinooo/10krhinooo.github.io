@@ -6,6 +6,8 @@ import type { Content } from '../types';
  * Generated from the backend's `src/main/resources/seed/portfolio.json`, which is the single
  * source of truth. It ships with the app so every section still renders when the API is asleep,
  * unreachable, or not configured at all.
+ *
+ * Do not edit by hand. Change the seed, then run `npm run gen:fallback`.
  */
 export const fallbackContent: Content = {
   "profile": {
@@ -13,7 +15,7 @@ export const fallbackContent: Content = {
     "lastName": "Kimanga",
     "title": "Backend Software Developer",
     "location": "Nairobi, Kenya",
-    "tagline": "Backend Software Developer specializing in Java, Spring Boot & Quarkus. Building scalable microservices, REST APIs, and event-driven systems with strong observability practices using Grafana.",
+    "tagline": "Backend developer building systems for health and payments with Java, Quarkus, Spring Boot and Go.",
     "email": "vkimanga@gmail.com",
     "phone": "+254 717 999 529",
     "githubUrl": "https://github.com/10krhinooo",
@@ -22,12 +24,12 @@ export const fallbackContent: Content = {
   },
   "stats": [
     {
-      "value": "9+",
-      "label": "Projects Shipped"
+      "value": "14",
+      "label": "Projects Built"
     },
     {
-      "value": "9+",
-      "label": "Languages"
+      "value": "7",
+      "label": "Programming Languages"
     },
     {
       "value": "3",
@@ -40,9 +42,28 @@ export const fallbackContent: Content = {
   ],
   "projects": [
     {
-      "slug": "tahadhari",
-      "title": "Tahadhari",
+      "slug": "dondoo-homes",
       "number": "01",
+      "title": "Dondoo Homes",
+      "category": "Personal Projects",
+      "description": "A full-stack property management platform on Quarkus 3, React 19 and PostgreSQL. Keycloak handles identity and access, M-Pesa and Flutterwave take booking and rent payments, and Grafana covers monitoring and observability.",
+      "period": "Mar 2026 - Present",
+      "tags": [
+        "Quarkus",
+        "React",
+        "PostgreSQL",
+        "Keycloak",
+        "Grafana"
+      ],
+      "repoUrl": null,
+      "liveUrl": "https://dondoohomes.com",
+      "featured": true,
+      "thumbnailUrl": null
+    },
+    {
+      "slug": "tahadhari",
+      "number": "02",
+      "title": "Tahadhari",
       "category": "Hackathon Projects",
       "description": "A WhatsApp-based early warning alert system for East Africa, built with a three-person hackathon team. Owns the AI and language layer using FastAPI, the Claude API, and Twilio for message delivery.",
       "period": "Jun 2026 - Present",
@@ -54,13 +75,13 @@ export const fallbackContent: Content = {
       ],
       "repoUrl": null,
       "liveUrl": null,
-      "thumbnailUrl": null,
-      "featured": true
+      "featured": true,
+      "thumbnailUrl": null
     },
     {
       "slug": "gatestack",
+      "number": "03",
       "title": "Gatestack",
-      "number": "02",
       "category": "Personal Projects",
       "description": "An event ticketing platform built with Quarkus 3 and a React 18/TypeScript frontend. Set up CI/CD pipelines with JaCoCo and Vitest, and implemented multi-currency exchange rate support.",
       "period": "May 2026 - Present",
@@ -72,48 +93,13 @@ export const fallbackContent: Content = {
       ],
       "repoUrl": null,
       "liveUrl": null,
-      "thumbnailUrl": null,
-      "featured": true
-    },
-    {
-      "slug": "dondoo-homes",
-      "title": "Dondoo Homes",
-      "number": "03",
-      "category": "Contract Projects",
-      "description": "A full-stack property management platform using Quarkus 3, React 19, and PostgreSQL. Integrated Keycloak for identity and access management and M-Pesa & Flutterwave for booking and rent payments, with an admin UI featuring collapsible navigation and room classification.",
-      "period": "Mar 2026 - Present",
-      "tags": [
-        "Quarkus",
-        "React",
-        "PostgreSQL",
-        "Keycloak"
-      ],
-      "repoUrl": "https://github.com/10krhinooo/dondoo-homes",
-      "liveUrl": null,
-      "thumbnailUrl": null,
-      "featured": true
-    },
-    {
-      "slug": "signbridge",
-      "title": "SignBridge",
-      "number": "04",
-      "category": "Personal Projects",
-      "description": "A real-time sign language translation application bridging communication for the hearing impaired, with a backend API layer supporting sign recognition and translation workflows.",
-      "period": "May 2026 - Present",
-      "tags": [
-        "Quarkus",
-        "Google Speech-to-Text",
-        "React"
-      ],
-      "repoUrl": null,
-      "liveUrl": null,
-      "thumbnailUrl": null,
-      "featured": true
+      "featured": true,
+      "thumbnailUrl": null
     },
     {
       "slug": "nyayo-sentinel",
+      "number": "04",
       "title": "Nyayo Sentinel",
-      "number": "05",
       "category": "Personal Projects",
       "description": "A national early warning dashboard with real-time sentiment monitoring using a RoBERTa NLP pipeline. Backend built with Next.js and Express, integrating Socket.io for live updates, county heatmaps, MFA via email OTP, and Claude-powered AI summaries.",
       "period": "Jan - Mar 2026",
@@ -125,49 +111,49 @@ export const fallbackContent: Content = {
       ],
       "repoUrl": "https://github.com/10krhinooo/Nyayo-sentinel-dashboard",
       "liveUrl": null,
-      "thumbnailUrl": null,
-      "featured": true
+      "featured": true,
+      "thumbnailUrl": null
     },
     {
-      "slug": "ai-climate-chatbot",
-      "title": "AI Climate Chatbot",
+      "slug": "allfix",
+      "number": "05",
+      "title": "AllFix By Kipekee",
+      "category": "Contract Projects",
+      "description": "A storefront for a Nairobi curtain-hardware supplier, replacing a WooCommerce site that could not take an order. Shop by what is already above the window, with prerendered category pages, structured data and M-Pesa payments through a separate API.",
+      "period": "Aug 2026 - Present",
+      "tags": [
+        "TypeScript",
+        "Next.js",
+        "M-Pesa",
+        "SEO"
+      ],
+      "repoUrl": "https://github.com/10krhinooo/allfix",
+      "liveUrl": "https://allfix-pink.vercel.app",
+      "featured": true,
+      "thumbnailUrl": null
+    },
+    {
+      "slug": "kulapro",
       "number": "06",
+      "title": "KulaPro",
       "category": "Personal Projects",
-      "description": "An AI-powered Telegram chatbot delivering climate insights through LLMs and RAG pipelines. Built for real-time data processing with a scalable Spring Boot backend.",
-      "period": "Jan - Jun 2025",
+      "description": "An Android restaurant reservation app that books against a real capacity model, walk-ins included, so no table is double booked. Diner, restaurant and platform views are gated by Firebase Auth claims, with a dish scanner backed by the Claude API.",
+      "period": "2026",
       "tags": [
-        "Spring Boot",
-        "RAG Pipeline",
-        "LLM",
-        "Telegram API"
+        "Kotlin",
+        "Jetpack Compose",
+        "Firestore",
+        "Claude API"
       ],
-      "repoUrl": "https://github.com/10krhinooo/Hali-ya-Hewa",
+      "repoUrl": "https://github.com/10krhinooo/KulaPRO",
       "liveUrl": null,
-      "thumbnailUrl": null,
-      "featured": true
-    },
-    {
-      "slug": "storesync",
-      "title": "StoreSync",
-      "number": "07",
-      "category": "Personal Projects",
-      "description": "A full retail management platform covering inventory, sales tracking, and customer management. RESTful APIs and automated processes cut manual errors by 40%.",
-      "period": "Feb - Apr 2025",
-      "tags": [
-        "Java",
-        "Spring Boot",
-        "PostgreSQL",
-        "REST API"
-      ],
-      "repoUrl": null,
-      "liveUrl": null,
-      "thumbnailUrl": null,
-      "featured": false
+      "featured": true,
+      "thumbnailUrl": null
     },
     {
       "slug": "afyacheck",
+      "number": "07",
       "title": "AfyaCheck",
-      "number": "08",
       "category": "Academic Projects",
       "description": "A digital health platform for STI risk evaluation using dynamic questionnaires and ML-based risk scoring. Generates PDF reports and securely stores medical screening data. Extended with a native iOS app built in Swift.",
       "period": "Apr - Dec 2025",
@@ -179,30 +165,31 @@ export const fallbackContent: Content = {
       ],
       "repoUrl": "https://github.com/10krhinooo/AfyaCheck",
       "liveUrl": null,
-      "thumbnailUrl": null,
-      "featured": true
+      "featured": true,
+      "thumbnailUrl": null
     },
-    // {
-    //   "slug": "apeiro-digital-website",
-    //   "title": "Apeiro Digital Website",
-    //   "number": "09",
-    //   "category": "Company Projects",
-    //   "description": "A Quarkus-based backend platform for the company website, handling image and article storage. Authentication via Keycloak integrated with Microsoft Entra ID restricts access to company-domain accounts, and the system is designed for reuse across the company's subsidiaries.",
-    //   "period": "2026 - Present",
-    //   "tags": [
-    //     "Quarkus",
-    //     "Keycloak",
-    //     "Microsoft Entra ID"
-    //   ],
-    //   "repoUrl": null,
-    //   "liveUrl": null,
-    //   "thumbnailUrl": null,
-    //   "featured": false
-    // },
+    {
+      "slug": "ai-climate-chatbot",
+      "number": "08",
+      "title": "AI Climate Chatbot",
+      "category": "Personal Projects",
+      "description": "An AI-powered Telegram chatbot delivering climate insights through LLMs and RAG pipelines. Built for real-time data processing with a scalable Spring Boot backend.",
+      "period": "Jan - Jun 2025",
+      "tags": [
+        "Spring Boot",
+        "RAG Pipeline",
+        "LLM",
+        "Telegram API"
+      ],
+      "repoUrl": "https://github.com/10krhinooo/Hali-ya-Hewa",
+      "liveUrl": null,
+      "featured": true,
+      "thumbnailUrl": null
+    },
     {
       "slug": "webchama",
+      "number": "09",
       "title": "Webchama 2.0",
-      "number": "10",
       "category": "Personal Projects",
       "description": "A chama savings and table banking platform for the Kenyan market, built on Quarkus, React, PostgreSQL and Keycloak with M-Pesa payments. A ground-up rewrite of an earlier Laravel prototype.",
       "period": "2026 - Present",
@@ -215,13 +202,66 @@ export const fallbackContent: Content = {
       ],
       "repoUrl": "https://github.com/10krhinooo/webchama-2.0",
       "liveUrl": null,
-      "thumbnailUrl": null,
-      "featured": true
+      "featured": false,
+      "thumbnailUrl": null
+    },
+    {
+      "slug": "signbridge",
+      "number": "10",
+      "title": "SignBridge",
+      "category": "Personal Projects",
+      "description": "A real-time sign language translation application bridging communication for the hearing impaired, with a backend API layer supporting sign recognition and translation workflows.",
+      "period": "May 2026 - Present",
+      "tags": [
+        "Quarkus",
+        "Google Speech-to-Text",
+        "React"
+      ],
+      "repoUrl": null,
+      "liveUrl": null,
+      "featured": false,
+      "thumbnailUrl": null
+    },
+    {
+      "slug": "storesync",
+      "number": "11",
+      "title": "StoreSync",
+      "category": "Personal Projects",
+      "description": "A full retail management platform covering inventory, sales tracking, and customer management. RESTful APIs and automated processes cut manual errors by 40%.",
+      "period": "Feb - Apr 2025",
+      "tags": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "REST API"
+      ],
+      "repoUrl": null,
+      "liveUrl": null,
+      "featured": false,
+      "thumbnailUrl": null
+    },
+    {
+      "slug": "kipekee-creations",
+      "number": "12",
+      "title": "Kipekee Creations",
+      "category": "Contract Projects",
+      "description": "A storefront and workshop prototype for a Nairobi interior decor business. Ready-made stock and made-to-measure work run as separate cart and quote baskets so every product shows an honest price, with an SVG and Three.js product visualiser.",
+      "period": "Aug 2026 - Present",
+      "tags": [
+        "TypeScript",
+        "React",
+        "Three.js",
+        "M-Pesa"
+      ],
+      "repoUrl": "https://github.com/10krhinooo/kipekee-creations",
+      "liveUrl": "https://kipekee-creations.vercel.app",
+      "featured": false,
+      "thumbnailUrl": null
     },
     {
       "slug": "keja-hub",
+      "number": "13",
       "title": "Keja Hub",
-      "number": "11",
       "category": "Personal Projects",
       "description": "A student housing platform connecting students with landlords. Role-based dashboards for students, landlords and admins, with house listings, image uploads, bookings, reviews, email verification and landlord verification.",
       "period": "2026",
@@ -233,13 +273,13 @@ export const fallbackContent: Content = {
       ],
       "repoUrl": "https://github.com/10krhinooo/keja_hub",
       "liveUrl": null,
-      "thumbnailUrl": null,
-      "featured": false
+      "featured": false,
+      "thumbnailUrl": null
     },
     {
       "slug": "kadi-ios",
+      "number": "14",
       "title": "Kadi iOS",
-      "number": "12",
       "category": "Personal Projects",
       "description": "A native Swift/SwiftUI rebuild of the Kadi card game. Full game engine, LAN multiplayer over Bonjour, Firebase-backed online play, friends, chat, leaderboards, AI opponents and push notifications.",
       "period": "2026",
@@ -251,22 +291,25 @@ export const fallbackContent: Content = {
       ],
       "repoUrl": "https://github.com/10krhinooo/Kadi_IOS",
       "liveUrl": null,
-      "thumbnailUrl": null,
-      "featured": false
+      "featured": false,
+      "thumbnailUrl": null
     }
   ],
   "experience": [
     {
       "slug": "apeiro-qa-engineer",
-      "role": "QA Engineer",
+      "role": "Developer",
       "organisation": "Apeiro Digital",
       "location": "Nairobi, Kenya",
-      "period": "2026 - Present",
+      "period": "May 2026 - Present",
       "kind": "WORK",
       "bullets": [
-        "Developing and executing test cases to validate platform functionality and reliability across QA, preprod, and UAT environments.",
-        "Investigating and documenting defects in collaboration with development teams, tracking issues through to resolution.",
-        "Contributing to backend engineering efforts alongside core QA responsibilities."
+        "Working on Payor, a claims platform supporting Universal Health Coverage (UHC), delivering development and testing work across 80+ tickets.",
+        "Debugging production claims issues with Grafana logs and PostgreSQL, tracing tariff, benefit rule and service window errors and writing safe data correction scripts.",
+        "Authored a root cause analysis for a production defect that overstated point of care balances, plus documentation on blue green deployment and high availability for the public portal.",
+        "Built the backend for the company intranet serving 70+ staff with Quarkus, Keycloak and Microsoft Entra ID single sign-on, on high availability Kubernetes with 99.6% uptime.",
+        "Built a Playwright regression suite and test dashboard for the Beneficiary Management System UAT environment.",
+        "Previously QA Engineer: validated preauthorization, claims, adjudication, payments and access control modules against a Requirements Traceability Matrix, tracking defects to resolution across QA, preprod and UAT."
       ]
     },
     {
@@ -277,8 +320,9 @@ export const fallbackContent: Content = {
       "period": "Mar - May 2026",
       "kind": "WORK",
       "bullets": [
-        "Improved CI/CD pipeline efficiency by 50%, reducing build and deployment times significantly.",
-        "Developed an authentication and authorization module using Go, enhancing system security and access control."
+        "Improved CI/CD pipeline efficiency by 50%, cutting build and deployment times.",
+        "Developed an authentication and authorization module in Go, building Keycloak OIDC and JWT middleware to secure service access.",
+        "Wrote an RFC proposing the port of the company's identity service from Django to Go, and evaluated OpenFGA for fine grained authorization."
       ]
     },
     {
@@ -299,9 +343,10 @@ export const fallbackContent: Content = {
       "role": "BSc. Informatics & Computer Science",
       "organisation": "Strathmore University",
       "location": "Nairobi, Kenya",
-      "period": "2022 - 2026 (Expected)",
+      "period": "2022 - 2026",
       "kind": "EDUCATION",
       "bullets": [
+        "Graduated August 2026.",
         "Relevant coursework: Software Engineering, Database Systems, Algorithms, Data Structures."
       ]
     },
@@ -325,14 +370,12 @@ export const fallbackContent: Content = {
       "icon": "code",
       "items": [
         "Java",
-        "Kotlin",
-        "Python",
         "Go",
+        "Python",
+        "Kotlin",
         "TypeScript",
-        "PHP",
         "SQL",
-        "Swift",
-        "HTML"
+        "Swift"
       ]
     },
     {
@@ -340,14 +383,15 @@ export const fallbackContent: Content = {
       "title": "Frameworks & APIs",
       "icon": "layers",
       "items": [
-        "Spring Boot",
         "Quarkus",
+        "Spring Boot",
         "Hibernate / JPA",
-        "Laravel",
-        "REST APIs",
-        "Microservices",
         "FastAPI",
-        "FHIR R4"
+        "Express",
+        "Next.js",
+        "React",
+        "REST APIs",
+        "Microservices"
       ]
     },
     {
@@ -357,8 +401,7 @@ export const fallbackContent: Content = {
       "items": [
         "PostgreSQL",
         "MySQL",
-        "MongoDB",
-        "Redis"
+        "MongoDB"
       ]
     },
     {
@@ -366,14 +409,26 @@ export const fallbackContent: Content = {
       "title": "Tools & DevOps",
       "icon": "terminal",
       "items": [
-        "Docker",
         "Git",
         "Linux",
-        "Grafana",
+        "Docker",
+        "Kubernetes",
         "CI/CD",
-        "AWS",
+        "Grafana",
         "Keycloak",
+        "Microsoft Entra ID",
         "Jira"
+      ]
+    },
+    {
+      "slug": "integrations",
+      "title": "Integrations",
+      "icon": "plug",
+      "items": [
+        "M-Pesa",
+        "Flutterwave",
+        "Claude API",
+        "Twilio"
       ]
     },
     {
@@ -382,20 +437,19 @@ export const fallbackContent: Content = {
       "icon": "check",
       "items": [
         "Playwright",
-        "Selenium"
+        "Selenium",
+        "Postman"
       ]
     },
     {
       "slug": "architecture",
-      "title": "Architecture",
+      "title": "Areas of Expertise",
       "icon": "network",
       "items": [
-        "Microservices",
-        "Event-Driven",
-        "API Design",
-        "System Monitoring",
-        "RAG Pipelines",
         "Backend Development",
+        "API Design",
+        "Identity & Access Management",
+        "Payment Integration",
         "System Optimization",
         "QA & Testing"
       ]
@@ -407,7 +461,7 @@ export const fallbackContent: Content = {
       "items": [
         "English ✦ Native",
         "Swahili ✦ Native",
-        "French ✦ Working"
+        "French ✦ Limited working"
       ]
     }
   ],

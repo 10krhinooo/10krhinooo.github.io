@@ -1,7 +1,8 @@
 import { cn } from '../../lib/cn';
-import { SPANS } from '../../lib/sections';
+import type { Span } from '../../lib/sections';
 
 interface TraceRailProps {
+  spans: Span[];
   activeId: string;
 }
 
@@ -14,10 +15,10 @@ interface TraceRailProps {
  *
  * Desktop only. There is no room for it on a phone and no honest way to shrink it.
  */
-export function TraceRail({ activeId }: TraceRailProps) {
+export function TraceRail({ spans, activeId }: TraceRailProps) {
   const activeIndex = Math.max(
     0,
-    SPANS.findIndex((span) => span.id === activeId)
+    spans.findIndex((span) => span.id === activeId)
   );
 
   return (
@@ -28,11 +29,13 @@ export function TraceRail({ activeId }: TraceRailProps) {
       <div className="mono w-52 border-2 border-line bg-surface p-3 text-[0.625rem] shadow-[var(--shadow-brut-sm)]">
         <div className="mb-2 flex items-center justify-between border-b-2 border-line pb-2 tracking-[0.14em] uppercase">
           <span>trace</span>
-          <span className="text-muted">{activeIndex + 1}/{SPANS.length}</span>
+          <span className="text-muted">
+            {activeIndex + 1}/{spans.length}
+          </span>
         </div>
 
         <ul className="space-y-1.5">
-          {SPANS.map((span, index) => {
+          {spans.map((span, index) => {
             const done = index < activeIndex;
             const active = index === activeIndex;
             return (

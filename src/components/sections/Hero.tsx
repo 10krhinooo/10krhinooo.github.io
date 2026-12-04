@@ -1,4 +1,6 @@
+import { useId, useState } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { CvButton } from '../ui/CvButton';
 import { trackEvent } from '../../lib/api';
 import type { ApiTrace, Profile, Stat } from '../../types';
 
@@ -15,6 +17,8 @@ interface HeroProps {
  */
 function StatusLine({ trace }: { trace: ApiTrace }) {
   const { state, latencyMs, status } = trace;
+  const [open, setOpen] = useState(false);
+  const explainId = useId();
 
   const detail =
     state === 'loading'
@@ -23,20 +27,41 @@ function StatusLine({ trace }: { trace: ApiTrace }) {
         ? `${status} · ${latencyMs}ms`
         : 'offline · serving bundled copy';
 
+  const explanation =
+    state === 'live'
+      ? `This page's content just came from my own Spring Boot API, answered in ${latencyMs}ms. The repository stats further down are proxied through it from GitHub.`
+      : state === 'loading'
+        ? 'The page is asking my Spring Boot API for its content. If the server is asleep, you are already reading the copy bundled with the site.'
+        : 'My Spring Boot API is asleep or unreachable right now, so you are reading the copy bundled with the site. It is generated from the same source, so nothing is missing.';
+
   return (
-    <div className="mono flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.6875rem] tracking-wide">
-      <span
-        className={
-          state === 'live'
-            ? 'h-2 w-2 shrink-0 bg-signal'
-            : state === 'loading'
-              ? 'h-2 w-2 shrink-0 animate-pulse bg-muted'
-              : 'h-2 w-2 shrink-0 bg-alert'
-        }
-        aria-hidden="true"
-      />
-      <span className="text-muted">GET /api/content</span>
-      <span className={state === 'fallback' ? 'text-alert' : 'text-ink'}>{detail}</span>
+    <div>
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        aria-controls={explainId}
+        className="mono flex flex-wrap items-center gap-x-3 gap-y-1 text-left text-[0.6875rem] tracking-wide"
+      >
+        <span
+          className={
+            state === 'live'
+              ? 'h-2 w-2 shrink-0 bg-signal'
+              : state === 'loading'
+                ? 'h-2 w-2 shrink-0 animate-pulse bg-muted'
+                : 'h-2 w-2 shrink-0 bg-alert'
+          }
+          aria-hidden="true"
+        />
+        <span className="text-muted">GET /api/content</span>
+        <span className={state === 'fallback' ? 'text-alert' : 'text-ink'}>{detail}</span>
+        <span className="text-muted underline decoration-dotted underline-offset-4">
+          {open ? 'hide' : 'what is this?'}
+        </span>
+      </button>
+      <p id={explainId} hidden={!open} className="mt-3 max-w-lg text-sm leading-relaxed text-muted">
+        {explanation}
+      </p>
     </div>
   );
 }
@@ -80,7 +105,7 @@ export function Hero({ profile, stats, trace }: HeroProps) {
               <a
                 href="#work"
                 onClick={() => trackEvent('cta_click', 'hero_work')}
-                className="brut brut-press mono inline-flex items-center gap-2 bg-signal px-6 py-3.5 text-xs tracking-[0.12em] text-white uppercase"
+                className="brut brut-press mono inline-flex items-center gap-2 bg-signal px-6 py-3.5 text-xs tracking-[0.12em] text-on-signal uppercase"
               >
                 See the work
                 <span aria-hidden="true">→</span>
@@ -92,6 +117,11 @@ export function Hero({ profile, stats, trace }: HeroProps) {
               >
                 Get in touch
               </a>
+              <CvButton
+                url={profile.resumeUrl}
+                placement="hero"
+                className="brut brut-press mono inline-flex items-center gap-2 px-6 py-3.5 text-xs tracking-[0.12em] uppercase"
+              />
             </div>
 
             <div className="mt-8 border-t-2 border-line/30 pt-4">

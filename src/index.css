@@ -10,9 +10,9 @@
 */
 
 @theme {
-  --font-display: 'Archivo', system-ui, sans-serif;
-  --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Archivo Variable', system-ui, sans-serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
   --color-ink: var(--c-ink);
   --color-paper: var(--c-paper);
@@ -22,6 +22,7 @@
   --color-signal: var(--c-signal);
   --color-alert: var(--c-alert);
   --color-signal-soft: var(--c-signal-soft);
+  --color-on-signal: var(--c-on-signal);
 
   --radius-brut: 2px;
 }
@@ -35,7 +36,11 @@
   --c-line: #0b0d12;
   --c-signal: #2b4bf2;
   --c-signal-soft: #dfe4fd;
-  --c-alert: #ff5c1a;
+  /* Text on a signal fill. White clears 4.5:1 on light cobalt; dark mode swaps it for ink. */
+  --c-on-signal: #ffffff;
+  /* Burnt orange rather than #ff5c1a: alert is also used for error text, which needs 4.5:1 on
+     both paper and surface. */
+  --c-alert: #b03a0a;
   --shadow-brut: 6px 6px 0 var(--c-line);
   --shadow-brut-sm: 3px 3px 0 var(--c-line);
   --shadow-brut-lg: 10px 10px 0 var(--c-line);
@@ -69,6 +74,7 @@
   --c-line: #3a4150;
   --c-signal: #5b78ff;
   --c-signal-soft: #1b2340;
+  --c-on-signal: #0b0d12;
   --c-alert: #ff7438;
   --shadow-brut: 6px 6px 0 var(--c-line);
   --shadow-brut-sm: 3px 3px 0 var(--c-line);
@@ -117,7 +123,7 @@
 
   ::selection {
     background: var(--c-signal);
-    color: #fff;
+    color: var(--c-on-signal);
   }
 }
 
@@ -229,13 +235,27 @@
   }
 }
 
-@keyframes marquee {
+/*
+  Scroll progress is a scroll-driven CSS animation, so it costs no JavaScript and no listener.
+  Browsers without animation-timeline simply leave the bar hidden at scale 0.
+*/
+@keyframes grow-x {
   from {
-    transform: translateX(0);
+    transform: scaleX(0);
   }
   to {
-    /* The track is the item list twice over, so half a turn is one seamless loop. */
-    transform: translateX(-50%);
+    transform: scaleX(1);
+  }
+}
+
+.scroll-progress {
+  transform: scaleX(0);
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: grow-x linear both;
+    animation-timeline: scroll(root block);
   }
 }
 

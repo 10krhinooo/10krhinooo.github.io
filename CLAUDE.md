@@ -9,11 +9,16 @@ npm install
 npm run dev          # Vite dev server on :5173
 npm run build        # tsc -b && vite build, output in dist/
 npm run preview      # serve the production build
-npm run typecheck    # tsc --noEmit
+npm run typecheck    # tsc --noEmit against tsconfig.app.json
+npm run lint         # ESLint (typescript-eslint, react-hooks, jsx-a11y)
+npm run format       # Prettier; format:check is what CI runs
+npm test             # Vitest, jsdom environment
+npm run gen:fallback # regenerate src/data/fallback.ts from ../portfolio-BE's seed JSON
 ```
 
-There is no test runner and no linter configured. `npm run build` is the gate: it typechecks
-before bundling, so a broken build fails there.
+`.github/workflows/ci.yml` runs typecheck, lint, format check, tests and build on every pull
+request, checks that `fallback.ts` matches the backend seed on `portfolio-BE` main, and compiles
+the CV.
 
 ## Architecture
 
@@ -36,13 +41,24 @@ data would be worse than an absent section.
 ### Content is generated, not hand-maintained
 
 `src/data/fallback.ts` is derived from `portfolio-BE/src/main/resources/seed/portfolio.json`, the
-single source of truth. Edit the seed JSON, then regenerate the TypeScript so the two cannot
-drift. Do not edit `fallback.ts` by hand to add or reword content.
+single source of truth. Edit the seed JSON, then run `npm run gen:fallback` so the two cannot
+drift. Do not edit `fallback.ts` by hand to add or reword content. Set `SEED_PATH` if the backend
+is not cloned at `../portfolio-BE`.
+
+`useContent` caches the last live response in `localStorage` and renders it first on a return
+visit; the bundled copy is only the first-visit and no-storage default.
+
+### The CV
+
+`cv/resume.tex` (moderncv) is the CV source. The deploy workflow compiles it to
+`public/resume.pdf`, which is gitignored. `CvButton` renders nothing until a HEAD request confirms
+a PDF is actually served, so local dev without a compiled CV shows no download links.
 
 ### Section ordering lives in one place
 
 `src/lib/sections.ts` defines the ordered spans. `TraceRail`, `Nav`, `useScrollSpy`, and the
-section headers all read from it. Adding a section means adding it there and giving the
+section headers all read from it, through `visibleSpans()`, which drops Activity when it is not
+rendered. Adding a section means adding it there and giving the
 `<section>` a matching `id`.
 
 ## Styling
@@ -64,8 +80,9 @@ Tailwind 4 with a CSS-first config in `src/index.css`. There is no `tailwind.con
    elements at `opacity: 0`, silently hiding content.
 2. The hidden start state is scoped to `html.js`, added in `main.tsx`. Content must never be
    invisible on the strength of CSS alone.
-3. Motion is used only for scroll-linked transforms (`useScroll` and `useTransform` in
-   `ScrollProgress` and `Work`), where its value is real.
+3. There is no animation library. `ScrollProgress` is a CSS scroll-driven animation
+   (`animation-timeline: scroll()`), and the `Work` lane is translated from a rAF-throttled
+   scroll handler.
 4. Percentage translates resolve against the element's own width. `Work` measures pixel distances
    instead, because its lane is many times the viewport width.
 5. Every effect must be gated on `useReducedMotion` or neutralised by the global

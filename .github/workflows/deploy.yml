@@ -22,6 +22,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The CV is kept as LaTeX source and compiled on every deploy, so the download never lags
+      # behind the source. Vite copies it from public/ into the build.
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: resume.tex
+          working_directory: cv
+
+      - run: cp cv/resume.pdf public/resume.pdf
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
